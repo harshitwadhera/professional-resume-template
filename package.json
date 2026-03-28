@@ -1,0 +1,23 @@
+{
+  "name": "resume-platform",
+  "version": "1.0.0",
+  "description": "",
+  "main": "src/builders/novoresume/build.js",
+  "scripts": {
+    "build:novoresume": "node src/builders/novoresume/build.js",
+    "build:classic": "node src/builders/classic/build.js",
+    "review:novoresume": "node tools/review/server.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "docx": "^9.6.1",
+    "docx-preview": "^0.3.7",
+    "feather-icons": "^4.29.2",
+    "pdf-parse": "^2.4.5",
+    "sharp": "^0.34.5"
+  }
+}

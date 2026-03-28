@@ -1,0 +1,6 @@
+node_modules/
+output/
+tools/review/server.out.log
+tools/review/server.err.log
+.DS_Store
+Thumbs.db

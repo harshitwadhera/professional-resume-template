@@ -1,0 +1,215 @@
+{
+  "name": "Harshit Wadhera",
+  "role": "Lead Full Stack Engineer",
+  "summary": "Results-driven Lead Full Stack Engineer with 12 years of experience architecting and delivering scalable, cloud-native SaaS platforms for enterprise and product-led organizations. Deep expertise across distributed microservices, event-driven backend systems, and high-performance frontend engineering. Proven track record of leading cross-functional engineering teams, owning end-to-end product delivery, and driving measurable improvements in system performance, reliability, and infrastructure efficiency. Actively exploring AI-assisted development workflows and LLM-based document intelligence to drive next-generation product innovation.",
+  "contact": [
+    {
+      "value": "harshitwadhera20@gmail.com",
+      "tag": "MAIL"
+    },
+    {
+      "value": "9953539400",
+      "tag": "CALL"
+    },
+    {
+      "value": "Delhi, India",
+      "tag": "LOCATION"
+    },
+    {
+      "value": "linkedin.com/in/harshitwadhera",
+      "tag": "LINK"
+    },
+    {
+      "value": "github.com/harshitwadhera",
+      "tag": "GIT"
+    }
+  ],
+  "experience": [
+    {
+      "title": "Lead Full Stack Engineer",
+      "company": "Siemens",
+      "dates": "05/2021 - Present",
+      "location": "Delhi",
+      "bullets": [
+        "Architected a distributed event-driven microservices platform (7+ services) using Apache Kafka, enabling reliable asynchronous processing across multi-tenant workloads (~20 tenants, ~2,000 users)",
+        "Designed and implemented a large file processing pipeline supporting uploads up to 1GB using AWS S3 and presigned URLs, eliminating backend bottlenecks and enabling scalable file ingestion",
+        "Redesigned authorization architecture by moving role-scope enforcement to backend, preventing client-side privilege escalation and aligning with zero-trust security principles",
+        "Implemented Kafka header-based distributed tracing, enabling end-to-end observability across asynchronous workflows and improving production debugging efficiency",
+        "Introduced tenant-level feature flag system with event-driven propagation, enabling safe rollout of features without redeployments",
+        "Built shared domain library (ASS Common) to centralize cross-service business logic, reducing duplication and improving consistency across services",
+        "Led redesign of product workflow and UI navigation, improving usability and simplifying access to product, equipment, and document data",
+        "Optimized document ingestion and processing pipelines supporting ~100 daily uploads, improving performance through pagination and query tuning",
+        "Reduced AWS infrastructure cost by ~4% through automated non-production shutdown and storage optimization strategies",
+        "Led and mentored a team of 4 engineers, driving architecture decisions, code quality standards, and delivery execution"
+      ]
+    },
+    {
+      "title": "Senior Software Engineer",
+      "company": "Tech Mahindra",
+      "dates": "08/2019 - 05/2021",
+      "location": "Pune",
+      "bullets": [
+        "Designed and developed workflow management modules for project creation, task orchestration, and lifecycle management using Angular and Spring Boot.",
+        "Built structured Angular UI components with robust validation across multi-step enterprise workflows.",
+        "Created a JSON-based integration mechanism for secure, schema-validated communication with external systems.",
+        "Led a team of 3 engineers with direct client reporting, ensuring delivery quality and alignment with requirements."
+      ]
+    },
+    {
+      "title": "System Engineer",
+      "company": "Tata Consultancy Services (TCS)",
+      "dates": "11/2018 - 05/2019",
+      "location": "Pune",
+      "bullets": [
+        "Participated in work product estimation and provided project-level inputs to the Project Manager for scheduling and resource planning.",
+        "Supported client stakeholders in resolving technical queries within agreed SLA timelines, maintaining high satisfaction during engagement."
+      ]
+    },
+    {
+      "title": "Associate Software Engineer",
+      "company": "Cognizant",
+      "dates": "03/2015 - 10/2018",
+      "location": "Gurugram",
+      "bullets": [
+        "Delivered full stack engineering for banking and insurance applications, including policy lifecycle and security remediation work.",
+        "Built backend services in Java and Spring for business logic, transaction processing, and integrations.",
+        "Developed Angular and JavaScript modules for responsive enterprise portals.",
+        "Led vulnerability remediation for SIR Wave 2 and delivered the Revamp of Term Policy purchase workflow."
+      ]
+    }
+  ],
+  "skillRows": [
+    [
+      "Java",
+      "AWS",
+      "Angular"
+    ],
+    [
+      "Spring Boot",
+      "Spring MVC",
+      "Spring Security",
+      "REST APIs"
+    ],
+    [
+      "JavaScript",
+      "TypeScript",
+      "Oracle",
+      "MongoDB"
+    ],
+    [
+      "Cucumber",
+      "Cypress",
+      "Playwright",
+      "HTML/CSS/Bootstrap"
+    ]
+  ],
+  "skillCategories": [
+    {
+      "label": "Backend",
+      "value": "Java, Spring Boot, Spring MVC, Spring Security, Microservices, REST APIs, Distributed Systems"
+    },
+    {
+      "label": "Frontend",
+      "value": "Angular, TypeScript, JavaScript, jQuery, HTML5, CSS3, Bootstrap"
+    },
+    {
+      "label": "Cloud & DevOps",
+      "value": "AWS, Docker, CI/CD Pipelines, Cloud-Native Architecture, Infrastructure Optimization"
+    },
+    {
+      "label": "Data & Messaging",
+      "value": "Apache Kafka, Oracle, MongoDB, Large File Processing, Document Search Systems"
+    },
+    {
+      "label": "Testing",
+      "value": "Playwright, Cypress, Cucumber, Automated Testing, Test Strategy"
+    },
+    {
+      "label": "Architecture",
+      "value": "System Design, Scalable SaaS Platforms, Enterprise Product Engineering"
+    },
+    {
+      "label": "AI & Innovation",
+      "value": "LLM Exploration, AI-Assisted Developer Workflows, Document Intelligence"
+    }
+  ],
+  "projects": [
+    {
+      "title": "AssetFox",
+      "dates": "05/2021 - Present",
+      "bullets": [
+        "Led development of the platform from core modules to search and document workflows.",
+        "Built reusable frontend components and scalable REST APIs for asset and metadata retrieval.",
+        "Improved delivery quality with stronger automation and cloud-native architecture decisions."
+      ]
+    },
+    {
+      "title": "NG-WFMT Application",
+      "dates": "02/2020 - 05/2021",
+      "bullets": [
+        "Created workflow screens for project and task orchestration.",
+        "Implemented JSON-based integrations to communicate with external enterprise systems."
+      ]
+    },
+    {
+      "title": "WFMT Application",
+      "dates": "09/2019 - 01/2020",
+      "bullets": [
+        "Built new user data-entry screens in Angular.",
+        "Created a new process to transfer files securely to other systems."
+      ]
+    },
+    {
+      "title": "Revamp of Term Policy",
+      "dates": "12/2017 - 03/2018",
+      "bullets": [
+        "Designed the full policy purchase process so customers could complete issuance in one go.",
+        "Improved usability and reduced friction across the application flow."
+      ]
+    },
+    {
+      "title": "SIR (Vulnerability Wave 2)",
+      "dates": "08/2015 - 03/2017",
+      "bullets": [
+        "Analyzed and fixed security vulnerabilities including SQL injection and XSS issues."
+      ]
+    }
+  ],
+  "aiInnovation": [
+    "Designed and explored LLM-based document intelligence solutions for automated classification and metadata extraction in enterprise SaaS platform",
+    "Implemented AI-assisted developer workflows using code generation tools, improving engineering productivity and reducing repetitive development effort",
+    "Selected for Next47 (Siemens venture arm) innovation program for proposing AI-driven product enhancement idea",
+    "Built prototypes for AI-powered document intelligence use cases during internal engineering initiatives"
+  ],
+  "volunteerExperience": [
+    "Represented enterprise SaaS platform at AI summit, showcasing product capabilities and engaging with stakeholders on AI-driven document intelligence use cases"
+  ],
+  "interests": [
+    "Competitive problem solving",
+    "Badminton",
+    "Cricket"
+  ],
+  "certificationsAwards": [
+    {
+      "title": "AWS Certified Developer",
+      "details": "Associate - Amazon Web Services"
+    },
+    {
+      "title": "Innovation Award",
+      "details": "Siemens (Recognized for high-impact contribution to enterprise platform engineering and cloud architecture)"
+    },
+    {
+      "title": "Star Award",
+      "details": "Siemens (Awarded for exceptional performance and leadership in delivering scalable SaaS solutions)"
+    },
+    {
+      "title": "Diamond in the Rough Award",
+      "details": "Cognizant (Early-career recognition for exceptional technical ownership and delivery performance)"
+    }
+  ],
+  "education": {
+    "study": "B.Tech in Computer Science",
+    "collegeSchool": "DIT School of Engineering",
+    "years": "2010 - 2014"
+  }
+}
