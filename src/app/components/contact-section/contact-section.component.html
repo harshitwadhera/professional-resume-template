@@ -1,0 +1,48 @@
+<section class="form-section">
+  <div class="form-section-heading">
+    <h3>Contact</h3>
+    <p>Keep tags aligned with the builder, such as MAIL, CALL, LOCATION, LINK, and GIT.</p>
+  </div>
+
+  <div class="repeater">
+    <div class="repeater-header">
+      <div>
+        <h4>Contact Items</h4>
+        <p>One item per card.</p>
+      </div>
+      <button class="ghost-button" type="button" (click)="onAdd()">Add Item</button>
+    </div>
+
+    <div class="repeater-list">
+      <article class="repeater-item" *ngFor="let item of items; let i = index; trackBy: trackByIndex">
+        <div class="repeater-item-actions">
+          <span></span>
+          <button class="ghost-button danger-button" type="button" (click)="onRemove(i)">
+            Remove
+          </button>
+        </div>
+
+        <div class="repeater-grid">
+          <label class="field">
+            <span class="field-label">Tag</span>
+            <span class="field-hint">MAIL, CALL, LOCATION, LINK, GIT</span>
+            <input
+              [name]="'contact-tag-' + i"
+              [(ngModel)]="item.tag"
+              (ngModelChange)="markChanged()"
+            />
+          </label>
+
+          <label class="field">
+            <span class="field-label">Value</span>
+            <input
+              [name]="'contact-value-' + i"
+              [(ngModel)]="item.value"
+              (ngModelChange)="markChanged()"
+            />
+          </label>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>

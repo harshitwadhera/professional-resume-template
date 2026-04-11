@@ -1,0 +1,76 @@
+<section class="form-section">
+  <div class="form-section-heading">
+    <h3>Experience</h3>
+    <p>Capture each role with company, dates, location, and measurable bullets.</p>
+  </div>
+
+  <div class="repeater">
+    <div class="repeater-header">
+      <div>
+        <h4>Work Experience</h4>
+        <p>Use one bullet per line.</p>
+      </div>
+      <button class="ghost-button" type="button" (click)="onAdd()">Add Item</button>
+    </div>
+
+    <div class="repeater-list">
+      <article class="repeater-item" *ngFor="let item of items; let i = index; trackBy: trackByIndex">
+        <div class="repeater-item-actions">
+          <span></span>
+          <button class="ghost-button danger-button" type="button" (click)="onRemove(i)">
+            Remove
+          </button>
+        </div>
+
+        <div class="repeater-grid">
+          <label class="field">
+            <span class="field-label">Job title</span>
+            <input
+              [name]="'experience-title-' + i"
+              [(ngModel)]="item.title"
+              (ngModelChange)="markChanged()"
+            />
+          </label>
+
+          <label class="field">
+            <span class="field-label">Company</span>
+            <input
+              [name]="'experience-company-' + i"
+              [(ngModel)]="item.company"
+              (ngModelChange)="markChanged()"
+            />
+          </label>
+
+          <label class="field">
+            <span class="field-label">Dates</span>
+            <input
+              [name]="'experience-dates-' + i"
+              [(ngModel)]="item.dates"
+              (ngModelChange)="markChanged()"
+            />
+          </label>
+
+          <label class="field">
+            <span class="field-label">Location</span>
+            <input
+              [name]="'experience-location-' + i"
+              [(ngModel)]="item.location"
+              (ngModelChange)="markChanged()"
+            />
+          </label>
+
+          <label class="field field-wide">
+            <span class="field-label">Bullets</span>
+            <span class="field-hint">One bullet per line.</span>
+            <textarea
+              [name]="'experience-bullets-' + i"
+              rows="8"
+              [(ngModel)]="item.bulletsText"
+              (ngModelChange)="markChanged()"
+            ></textarea>
+          </label>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>

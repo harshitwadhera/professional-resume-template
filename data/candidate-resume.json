@@ -1,0 +1,132 @@
+{
+  "name": "Candidate Name",
+  "role": "Software 123",
+  "summary": "Adaptable software engineer with experience building scalable web applications, backend services, and user-focused product features. Comfortable working across frontend, backend, cloud infrastructure, and testing workflows. Strong collaborator with an interest in clean architecture, automation, and practical problem solving.123",
+  "contact": [
+    {
+      "tag": "MAIL",
+      "value": "candidate@example.com"
+    },
+    {
+      "tag": "CALL",
+      "value": "+1 555 010 2020"
+    },
+    {
+      "tag": "LOCATION",
+      "value": "City, Country"
+    },
+    {
+      "tag": "LINK",
+      "value": "linkedin.com/in/candidate-profile"
+    },
+    {
+      "tag": "GIT",
+      "value": "github.com/candidate-profile"
+    }
+  ],
+  "experience": [
+    {
+      "title": "Senior Software Engineer",
+      "company": "Current Company",
+      "dates": "01/2022 - Present",
+      "location": "Remote",
+      "bullets": [
+        "Designed and delivered core product features across frontend and backend services for a cloud-based business platform.",
+        "Improved application performance and reliability by optimizing APIs, database access patterns, and background processing workflows.",
+        "Collaborated with design, product, and QA teams to ship customer-facing enhancements with clear ownership and measurable impact.",
+        "Mentored engineers through code reviews, technical planning, and implementation support."
+      ]
+    }
+  ],
+  "skillRows": [
+    [
+      "JavaScript",
+      "TypeScript",
+      "Angular"
+    ],
+    [
+      "Node.js",
+      "REST APIs",
+      "SQL",
+      "MongoDB"
+    ],
+    [
+      "AWS",
+      "Docker",
+      "CI/CD",
+      "Testing"
+    ]
+  ],
+  "skillCategories": [
+    {
+      "label": "Frontend",
+      "value": "Angular, TypeScript, JavaScript, HTML5, CSS3, Responsive UI Development"
+    },
+    {
+      "label": "Backend",
+      "value": "Node.js, REST APIs, Service Design, Authentication, Background Jobs"
+    },
+    {
+      "label": "Cloud & DevOps",
+      "value": "AWS, Docker, CI/CD Pipelines, Deployment Automation, Monitoring"
+    },
+    {
+      "label": "Data",
+      "value": "SQL, MongoDB, Query Optimization, Data Modeling"
+    },
+    {
+      "label": "Testing",
+      "value": "Unit Testing, Integration Testing, End-to-End Testing, Quality Automation"
+    },
+    {
+      "label": "Engineering",
+      "value": "System Design, Debugging, Collaboration, Technical Documentation"
+    }
+  ],
+  "projects": [
+    {
+      "title": "Customer Operations Platform",
+      "dates": "2022 - Present",
+      "bullets": [
+        "Delivered workflow features and reporting views for internal operations teams.",
+        "Improved maintainability by consolidating repeated API and UI patterns into reusable modules."
+      ]
+    },
+    {
+      "title": "Self-Service Dashboard",
+      "dates": "2020 - 2021",
+      "bullets": [
+        "Built dashboard views to help users manage account settings, activity, and reporting.",
+        "Added validation and error-handling flows to improve usability and reduce support issues."
+      ]
+    }
+  ],
+  "aiInnovation": [
+    "Explored AI-assisted development workflows for faster prototyping, documentation, and repetitive task automation.",
+    "Evaluated practical use cases for intelligent search, text extraction, and internal productivity tooling."
+  ],
+  "volunteerExperience": [
+    "Supported community learning initiatives by sharing technical guidance, resume feedback, or coding help."
+  ],
+  "interests": [
+    "Problem solving",
+    "Reading",
+    "Fitness"
+  ],
+  "certificationsAwards": [
+    {
+      "title": "Cloud Certification",
+      "details": "Example credential or platform certification"
+    },
+    {
+      "title": "Team Recognition Award",
+      "details": "Example recognition for collaboration, delivery, or innovation"
+    }
+  ],
+  "education": {
+    "degree": "Bachelor's Degree in Computer Science or Related Field",
+    "institution": "University Name",
+    "dates": "2013 - 2017",
+    "location": ""
+  }
+}

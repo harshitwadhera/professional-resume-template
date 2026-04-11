@@ -1,0 +1,58 @@
+<section class="form-section">
+  <div class="form-section-heading">
+    <h3>Projects</h3>
+    <p>Optional but useful if you want to preserve source project details in the JSON.</p>
+  </div>
+
+  <div class="repeater">
+    <div class="repeater-header">
+      <div>
+        <h4>Projects</h4>
+        <p>Use one bullet per line.</p>
+      </div>
+      <button class="ghost-button" type="button" (click)="onAdd()">Add Item</button>
+    </div>
+
+    <div class="repeater-list">
+      <article class="repeater-item" *ngFor="let item of items; let i = index; trackBy: trackByIndex">
+        <div class="repeater-item-actions">
+          <span></span>
+          <button class="ghost-button danger-button" type="button" (click)="onRemove(i)">
+            Remove
+          </button>
+        </div>
+
+        <div class="repeater-grid">
+          <label class="field">
+            <span class="field-label">Project title</span>
+            <input
+              [name]="'project-title-' + i"
+              [(ngModel)]="item.title"
+              (ngModelChange)="markChanged()"
+            />
+          </label>
+
+          <label class="field">
+            <span class="field-label">Dates</span>
+            <input
+              [name]="'project-dates-' + i"
+              [(ngModel)]="item.dates"
+              (ngModelChange)="markChanged()"
+            />
+          </label>
+
+          <label class="field field-wide">
+            <span class="field-label">Bullets</span>
+            <span class="field-hint">One bullet per line.</span>
+            <textarea
+              [name]="'project-bullets-' + i"
+              rows="6"
+              [(ngModel)]="item.bulletsText"
+              (ngModelChange)="markChanged()"
+            ></textarea>
+          </label>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>

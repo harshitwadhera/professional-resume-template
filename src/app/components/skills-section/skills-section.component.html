@@ -1,0 +1,84 @@
+<section class="form-section">
+  <div class="form-section-heading">
+    <h3>Skills</h3>
+    <p>Keep both the summary categories and optional raw skill rows in sync.</p>
+  </div>
+
+  <div class="repeater">
+    <div class="repeater-header">
+      <div>
+        <h4>Skill Rows</h4>
+        <p>Optional raw rows of skills. Use commas to separate items within a row.</p>
+      </div>
+      <button class="ghost-button" type="button" (click)="addSkillRow.emit()">Add Item</button>
+    </div>
+
+    <div class="repeater-list">
+      <article class="repeater-item" *ngFor="let item of skillRows; let i = index; trackBy: trackByIndex">
+        <div class="repeater-item-actions">
+          <span></span>
+          <button class="ghost-button danger-button" type="button" (click)="removeSkillRow.emit(i)">
+            Remove
+          </button>
+        </div>
+
+        <div class="repeater-grid">
+          <label class="field field-wide">
+            <span class="field-label">Skills in this row</span>
+            <span class="field-hint">Example: Java, AWS, Angular</span>
+            <input
+              [name]="'skill-row-' + i"
+              [(ngModel)]="item.skillsText"
+              (ngModelChange)="markChanged()"
+            />
+          </label>
+        </div>
+      </article>
+    </div>
+  </div>
+
+  <div class="repeater repeater-gap-top">
+    <div class="repeater-header">
+      <div>
+        <h4>Skill Categories</h4>
+        <p>These power the right-hand skills blocks in the current template.</p>
+      </div>
+      <button class="ghost-button" type="button" (click)="addSkillCategory.emit()">Add Item</button>
+    </div>
+
+    <div class="repeater-list">
+      <article
+        class="repeater-item"
+        *ngFor="let item of skillCategories; let i = index; trackBy: trackByIndex"
+      >
+        <div class="repeater-item-actions">
+          <span></span>
+          <button class="ghost-button danger-button" type="button" (click)="removeSkillCategory.emit(i)">
+            Remove
+          </button>
+        </div>
+
+        <div class="repeater-grid">
+          <label class="field">
+            <span class="field-label">Category label</span>
+            <input
+              [name]="'skill-category-label-' + i"
+              [(ngModel)]="item.label"
+              (ngModelChange)="markChanged()"
+            />
+          </label>
+
+          <label class="field">
+            <span class="field-label">Skills</span>
+            <span class="field-hint">Comma-separated works well here.</span>
+            <input
+              [name]="'skill-category-value-' + i"
+              [(ngModel)]="item.value"
+              (ngModelChange)="markChanged()"
+            />
+          </label>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>

@@ -2,11 +2,12 @@
   "name": "resume-platform",
   "version": "1.0.0",
   "description": "",
-  "main": "src/builders/novoresume/build.js",
+  "main": "src/server.js",
   "scripts": {
-    "build:novoresume": "node src/builders/novoresume/build.js",
-    "build:classic": "node src/builders/classic/build.js",
-    "review:novoresume": "node tools/review/server.js",
+    "build:professional-template": "node src/templates/professional-template/build.js",
+    "build:classic": "node src/templates/classic/build.js",
+    "build:app": "node src/build.mjs",
+    "app": "npm run build:app && node src/server.js",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "keywords": [],
@@ -14,10 +15,21 @@
   "license": "ISC",
   "type": "commonjs",
   "dependencies": {
+    "@angular/common": "^21.2.7",
+    "@angular/compiler": "^21.2.7",
+    "@angular/core": "^21.2.7",
+    "@angular/forms": "^21.2.7",
+    "@angular/platform-browser": "^21.2.7",
+    "@angular/platform-browser-dynamic": "^21.2.7",
     "docx": "^9.6.1",
     "docx-preview": "^0.3.7",
+    "esbuild": "^0.28.0",
     "feather-icons": "^4.29.2",
     "pdf-parse": "^2.4.5",
-    "sharp": "^0.34.5"
+    "rxjs": "^7.8.2",
+    "sharp": "^0.34.5",
+    "tslib": "^2.8.1",
+    "typescript": "^6.0.2",
+    "zone.js": "^0.16.1"
   }
 }

@@ -1,0 +1,39 @@
+<section class="form-section">
+  <div class="form-section-heading">
+    <h3>Additional Highlights</h3>
+    <p>Keep each item on its own line so the output stays easy to scan.</p>
+  </div>
+
+  <label class="field">
+    <span class="field-label">AI &amp; innovation</span>
+    <span class="field-hint">One item per line.</span>
+    <textarea
+      name="ai-innovation"
+      rows="6"
+      [(ngModel)]="editor.aiInnovationText"
+      (ngModelChange)="markChanged()"
+    ></textarea>
+  </label>
+
+  <label class="field">
+    <span class="field-label">Volunteer experience</span>
+    <span class="field-hint">One item per line.</span>
+    <textarea
+      name="volunteer-experience"
+      rows="5"
+      [(ngModel)]="editor.volunteerExperienceText"
+      (ngModelChange)="markChanged()"
+    ></textarea>
+  </label>
+
+  <label class="field">
+    <span class="field-label">Interests</span>
+    <span class="field-hint">One item per line.</span>
+    <textarea
+      name="interests"
+      rows="4"
+      [(ngModel)]="editor.interestsText"
+      (ngModelChange)="markChanged()"
+    ></textarea>
+  </label>
+</section>

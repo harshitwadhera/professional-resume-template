@@ -1,0 +1,10 @@
+import "@angular/compiler";
+import "zone.js";
+
+import { bootstrapApplication } from "@angular/platform-browser";
+
+import { AppComponent } from "./app/app.component";
+
+void bootstrapApplication(AppComponent).catch((error) => {
+  console.error(error);
+});

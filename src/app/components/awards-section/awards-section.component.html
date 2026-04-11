@@ -1,0 +1,47 @@
+<section class="form-section">
+  <div class="form-section-heading">
+    <h3>Awards &amp; Certifications</h3>
+    <p>Use separate cards so the title and detail line stay clean in the sidebar.</p>
+  </div>
+
+  <div class="repeater">
+    <div class="repeater-header">
+      <div>
+        <h4>Awards &amp; Certifications</h4>
+        <p>Examples: certifications, recognition, scholarships, and major awards.</p>
+      </div>
+      <button class="ghost-button" type="button" (click)="onAdd()">Add Item</button>
+    </div>
+
+    <div class="repeater-list">
+      <article class="repeater-item" *ngFor="let item of items; let i = index; trackBy: trackByIndex">
+        <div class="repeater-item-actions">
+          <span></span>
+          <button class="ghost-button danger-button" type="button" (click)="onRemove(i)">
+            Remove
+          </button>
+        </div>
+
+        <div class="repeater-grid">
+          <label class="field">
+            <span class="field-label">Title</span>
+            <input
+              [name]="'award-title-' + i"
+              [(ngModel)]="item.title"
+              (ngModelChange)="markChanged()"
+            />
+          </label>
+
+          <label class="field">
+            <span class="field-label">Details</span>
+            <input
+              [name]="'award-details-' + i"
+              [(ngModel)]="item.details"
+              (ngModelChange)="markChanged()"
+            />
+          </label>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>

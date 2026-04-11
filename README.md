@@ -1,32 +1,53 @@
-# Professional Tech Resume Template 1
+# Resume Platform
 
-A reusable DOCX resume template generator for tech profiles.
-
-This project builds a polished resume from structured JSON data and provides a local review page for previewing the generated DOCX output.
+A local-first resume generator that lets anyone run the app, enter their own details, and build a resume in either `Classic` or `Professional Template` format.
 
 ## What It Does
 
-- Generates a resume from [`data/harshit-wadhera-resume.json`](./data/harshit-wadhera-resume.json)
-- Produces a DOCX file using the `docx` library
-- Includes a local review UI for previewing the latest generated resume
-- Supports a styled two-column professional tech resume layout
+- Stores resume content in [`data/candidate-resume.json`](./data/candidate-resume.json)
+- Generates DOCX files from that structured data
+- Provides a local Angular app for editing resume details and previewing output
+- Supports two templates from the same app:
+  - `classic`
+  - `professional-template`
 
 ## Project Structure
 
-- [`data/`](./data/)  
+- [`data/`](./data/)
   Resume source data in JSON format
 
-- [`src/builders/novoresume/build.js`](./src/builders/novoresume/build.js)  
-  Main builder for Professional Tech Resume Template 1
+- [`src/app/`](./src/app/)
+  Angular application code
 
-- [`src/builders/classic/build.js`](./src/builders/classic/build.js)  
-  Alternate resume builder
+- [`src/app/app.component.ts`](./src/app/app.component.ts)
+  Main local resume application UI
 
-- [`tools/review/`](./tools/review/)  
-  Local review server and browser preview UI
+- [`src/app/services/review-api.service.ts`](./src/app/services/review-api.service.ts)
+  Front-end API client for saving, building, previewing, and downloading resumes
 
-- [`output/test file/`](./output/test%20file/)  
-  Generated DOCX output
+- [`src/templates/`](./src/templates/)
+  Resume template generation logic and shared template utilities
+
+- [`src/templates/classic/build.js`](./src/templates/classic/build.js)
+  Classic one-column DOCX builder
+
+- [`src/templates/professional-template/build.js`](./src/templates/professional-template/build.js)
+  Professional Template two-column DOCX builder
+
+- [`src/server.js`](./src/server.js)
+  Local HTTP server for the app, APIs, preview delivery, and downloads
+
+- [`src/build.mjs`](./src/build.mjs)
+  App bundling script for the local Angular UI
+
+- [`src/index.html`](./src/index.html), [`src/main.ts`](./src/main.ts), [`src/styles.css`](./src/styles.css)
+  App entry files
+
+- [`output/classic/`](./output/classic/)
+  Generated Classic DOCX files
+
+- [`output/professional-template/`](./output/professional-template/)
+  Generated Professional Template DOCX files
 
 ## Requirements
 
@@ -39,24 +60,38 @@ This project builds a polished resume from structured JSON data and provides a l
 npm install
 ```
 
-## Build The Resume
+## Build Individual Templates
+
+Classic:
 
 ```bash
-npm run build:novoresume
+npm run build:classic
 ```
 
-This generates the DOCX file in:
+Professional Template:
+
+```bash
+npm run build:professional-template
+```
+
+Each build reads the shared JSON resume data and writes a DOCX file into its own output folder.
+
+## Build The App
+
+```bash
+npm run build:app
+```
+
+This compiles the Angular app from [`src/`](./src/) into:
 
 ```text
-output/test file/
+src/dist/
 ```
 
-The output file name is based on the candidate name in the JSON data.
-
-## Review In Browser
+## Run The Local Resume App
 
 ```bash
-npm run review:novoresume
+npm run app
 ```
 
 Then open:
@@ -65,29 +100,28 @@ Then open:
 http://localhost:4173
 ```
 
-The review page shows:
+From the local app you can:
 
-- the template source
-- the latest generated DOCX preview
-- a download button for the generated resume
+- enter and edit resume details
+- save those details back to JSON
+- switch between `Classic` and `Professional Template`
+- build the selected template
+- preview and download the selected DOCX
 
 ## Update Resume Content
 
-Edit:
+You can either:
 
-[`data/harshit-wadhera-resume.json`](./data/harshit-wadhera-resume.json)
+1. Edit [`data/candidate-resume.json`](./data/candidate-resume.json) directly.
+2. Run the local app and update the form in the browser.
 
-Then rebuild:
+## Angular App Notes
 
-```bash
-npm run build:novoresume
-```
-
-Refresh the review page to see updated output.
-
-## Current Template Name
-
-Professional Tech Resume Template 1
+- The app now lives directly under [`src/`](./src/).
+- UI logic lives in [`src/app/app.component.ts`](./src/app/app.component.ts).
+- API access is isolated in [`src/app/services/review-api.service.ts`](./src/app/services/review-api.service.ts).
+- Shared front-end types live in [`src/app/models/resume.model.ts`](./src/app/models/resume.model.ts).
+- Template generation logic lives in [`src/templates/`](./src/templates/).
 
 ## Notes
 

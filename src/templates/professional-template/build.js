@@ -18,10 +18,15 @@ const {
 } = require("docx");
 const fs = require("fs");
 const path = require("path");
-const sharp = require("sharp");
 const { createIconRun, createIconRunFromFile } = require("../../lib/icons");
-
-const projectRoot = path.resolve(__dirname, "..", "..", "..");
+const {
+  projectRoot,
+  readResumeData,
+  ensureDir,
+  createTemplateOutputInfo,
+  normalizeEducationEntries,
+  createAvatarPlaceholder,
+} = require("../shared");
 
 const COLORS = {
   topStrip: "39455A",
@@ -46,15 +51,8 @@ const CONTACT_COL_2 = 2880;
 const CONTACT_COL_3 = 2880;
 const CONTACT_COL_4 = CONTENT_WIDTH - CONTACT_COL_1 - CONTACT_COL_2 - CONTACT_COL_3;
 
-const photoData = fs.readFileSync(path.join(projectRoot, "assets", "Harshit Photo.jpg"));
 const aiInnovationIconPath = path.join(projectRoot, "assets", "icon", "ai-platform-svgrepo-com.svg");
-const resume = JSON.parse(
-  fs.readFileSync(path.join(projectRoot, "data", "harshit-wadhera-resume.json"), "utf8"),
-);
-const outputDir = path.join(projectRoot, "output", "test file");
-const candidateFileName = `${resume.name} Resume.docx`;
-
-fs.mkdirSync(outputDir, { recursive: true });
+let resume = null;
 
 function noBorders() {
   return {
@@ -251,46 +249,13 @@ function experienceCompanyParagraph(text) {
 }
 
 async function createCircularPhoto() {
-  const borderWidth = 8;
-  const innerSize = PHOTO_SIZE - borderWidth * 2;
-  const maskSvg = Buffer.from(
-    `<svg width="${innerSize}" height="${innerSize}">
-      <circle cx="${innerSize / 2}" cy="${innerSize / 2}" r="${innerSize / 2}" fill="white"/>
-    </svg>`,
-  );
-  const borderSvg = Buffer.from(
-    `<svg width="${PHOTO_SIZE}" height="${PHOTO_SIZE}">
-      <circle
-        cx="${PHOTO_SIZE / 2}"
-        cy="${PHOTO_SIZE / 2}"
-        r="${PHOTO_SIZE / 2 - borderWidth / 2}"
-        fill="none"
-        stroke="#${COLORS.contactBg}"
-        stroke-width="${borderWidth}"
-      />
-    </svg>`,
-  );
-
-  const maskedPhoto = await sharp(photoData)
-    .resize(innerSize, innerSize, { fit: "cover", position: "center" })
-    .composite([{ input: maskSvg, blend: "dest-in" }])
-    .png()
-    .toBuffer();
-
-  return sharp({
-    create: {
-      width: PHOTO_SIZE,
-      height: PHOTO_SIZE,
-      channels: 4,
-      background: { r: 0, g: 0, b: 0, alpha: 0 },
-    },
-  })
-    .composite([
-      { input: maskedPhoto, left: borderWidth, top: borderWidth },
-      { input: borderSvg, left: 0, top: 0 },
-    ])
-    .png()
-    .toBuffer();
+  return createAvatarPlaceholder({
+    size: PHOTO_SIZE,
+    backgroundColor: "EAF3F4",
+    accentColor: COLORS.contactBg,
+    borderColor: COLORS.contactBg,
+    borderWidth: 8,
+  });
 }
 
 function buildFloatingPhoto(photoPng) {
@@ -317,8 +282,8 @@ function buildFloatingPhoto(photoPng) {
         },
         altText: {
           title: resume.name,
-          description: "Profile photo",
-          name: "profile-photo",
+          description: "Profile avatar placeholder",
+          name: "profile-avatar",
         },
       }),
     ],
@@ -532,45 +497,6 @@ function buildExperienceItem(job) {
     }),
     ...job.bullets.map((item) => experienceBulletParagraph(item)),
     blank(40),
-  ];
-}
-
-function normalizeEducationEntries(education) {
-  if (!education) {
-    return [];
-  }
-
-  if (Array.isArray(education)) {
-    return education;
-  }
-
-  if (typeof education === "object") {
-    return [
-      {
-        degree: education.degree || education.study || "",
-        institution: education.institution || education.collegeSchool || "",
-        dates: education.dates || education.years || "",
-        location: education.location || "",
-      },
-    ];
-  }
-
-  if (typeof education !== "string") {
-    return [];
-  }
-
-  const match = education.match(/^(.*?)\s*-\s*(.*?)\s*\((.*?)\)\s*$/);
-
-  if (!match) {
-    return [{ degree: education }];
-  }
-
-  return [
-    {
-      degree: match[1].trim(),
-      institution: match[2].trim(),
-      dates: match[3].trim(),
-    },
   ];
 }
 
@@ -828,16 +754,30 @@ async function buildDocument() {
   });
 }
 
-async function main() {
+async function buildResumeDoc() {
+  resume = readResumeData();
+  const outputInfo = createTemplateOutputInfo("professional-template", "Professional Template", resume.name);
+  ensureDir(outputInfo.outputDir);
   const doc = await buildDocument();
   const buffer = await Packer.toBuffer(doc);
-  const testOutput = path.join(outputDir, candidateFileName);
 
-  fs.writeFileSync(testOutput, buffer);
-  console.log(`Done: ${path.basename(testOutput)}`);
+  fs.writeFileSync(outputInfo.outputPath, buffer);
+  console.log(`Done: ${path.basename(outputInfo.outputPath)}`);
+  return outputInfo;
 }
 
-main().catch((error) => {
-  console.error(error);
-  process.exit(1);
-});
+function getOutputInfo(resumeName) {
+  return createTemplateOutputInfo("professional-template", "Professional Template", resumeName);
+}
+
+if (require.main === module) {
+  buildResumeDoc().catch((error) => {
+    console.error(error);
+    process.exit(1);
+  });
+}
+
+module.exports = {
+  buildResumeDoc,
+  getOutputInfo,
+};

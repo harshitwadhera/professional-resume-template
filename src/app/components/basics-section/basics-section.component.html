@@ -1,0 +1,37 @@
+<section class="form-section">
+  <div class="form-section-heading">
+    <h3>Basics</h3>
+    <p>Start with the high-signal profile details.</p>
+  </div>
+
+  <div class="field-grid">
+    <label class="field">
+      <span class="field-label">Full name</span>
+      <input
+        name="resume-name"
+        [(ngModel)]="editor.name"
+        (ngModelChange)="markChanged()"
+      />
+    </label>
+
+    <label class="field">
+      <span class="field-label">Target role</span>
+      <input
+        name="resume-role"
+        [(ngModel)]="editor.role"
+        (ngModelChange)="markChanged()"
+      />
+    </label>
+  </div>
+
+  <label class="field">
+    <span class="field-label">Professional summary</span>
+    <span class="field-hint">Use a short paragraph that positions the candidate clearly.</span>
+    <textarea
+      name="resume-summary"
+      rows="7"
+      [(ngModel)]="editor.summary"
+      (ngModelChange)="markChanged()"
+    ></textarea>
+  </label>
+</section>

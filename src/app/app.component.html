@@ -1,0 +1,117 @@
+<header class="topbar">
+  <div>
+    <h1>Resume Builder</h1>
+    <p>Collect resume details from the user, save them to JSON, and preview the generated DOCX.</p>
+  </div>
+
+  <div class="topbar-actions">
+    <label class="template-picker">
+      <span>Template</span>
+      <select
+        name="template"
+        [(ngModel)]="selectedTemplate"
+        (ngModelChange)="onTemplateChange()"
+      >
+        <option *ngFor="let template of templates" [ngValue]="template.key">
+          {{ template.label }}
+        </option>
+      </select>
+    </label>
+    <button type="button" (click)="saveDetails()" [disabled]="isSaving || isBuilding">
+      Save Details
+    </button>
+    <button type="button" (click)="buildResume()" [disabled]="isSaving || isBuilding">
+      Build Resume
+    </button>
+    <button type="button" (click)="reloadSaved()" [disabled]="isRefreshing || isBuilding">
+      Reload Saved
+    </button>
+    <a id="download-button" [href]="downloadHref">{{ downloadLabel }}</a>
+  </div>
+</header>
+
+<main class="layout">
+  <section class="panel">
+    <div class="panel-header">
+      <div>
+        <h2>Resume Intake</h2>
+        <p>{{ resumePath }}</p>
+      </div>
+      <p class="status-text" [attr.data-tone]="saveTone">{{ saveStatusText }}</p>
+    </div>
+
+    <div class="form-shell">
+      <form class="resume-form" (submit)="$event.preventDefault()">
+        <app-basics-section
+          [editor]="editor"
+          (changed)="markDirty()"
+        />
+
+        <app-contact-section
+          [items]="editor.contact"
+          (addItem)="addContact()"
+          (removeItem)="removeContact($event)"
+          (changed)="markDirty()"
+        />
+
+        <app-experience-section
+          [items]="editor.experience"
+          (addItem)="addExperience()"
+          (removeItem)="removeExperience($event)"
+          (changed)="markDirty()"
+        />
+
+        <app-education-section
+          [items]="editor.educationEntries"
+          (addItem)="addEducation()"
+          (removeItem)="removeEducation($event)"
+          (changed)="markDirty()"
+        />
+
+        <app-skills-section
+          [skillRows]="editor.skillRows"
+          [skillCategories]="editor.skillCategories"
+          (addSkillRow)="addSkillRow()"
+          (removeSkillRow)="removeSkillRow($event)"
+          (addSkillCategory)="addSkillCategory()"
+          (removeSkillCategory)="removeSkillCategory($event)"
+          (changed)="markDirty()"
+        />
+
+        <app-projects-section
+          [items]="editor.projects"
+          (addItem)="addProject()"
+          (removeItem)="removeProject($event)"
+          (changed)="markDirty()"
+        />
+
+        <app-highlights-section
+          [editor]="editor"
+          (changed)="markDirty()"
+        />
+
+        <app-awards-section
+          [items]="editor.certificationsAwards"
+          (addItem)="addAward()"
+          (removeItem)="removeAward($event)"
+          (changed)="markDirty()"
+        />
+      </form>
+    </div>
+  </section>
+
+  <section class="panel">
+    <div class="panel-header">
+      <div>
+        <h2>Output Preview</h2>
+        <p>{{ outputMetaText }}</p>
+        <p class="preview-note">Browser preview is approximate. Use the downloaded DOCX as the final layout reference.</p>
+      </div>
+      <span>{{ scriptPath }}</span>
+    </div>
+
+    <div #previewViewer class="preview-viewer">
+      <p class="placeholder">Loading DOCX preview...</p>
+    </div>
+  </section>
+</main>

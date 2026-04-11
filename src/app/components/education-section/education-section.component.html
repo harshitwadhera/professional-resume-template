@@ -1,0 +1,65 @@
+<section class="form-section">
+  <div class="form-section-heading">
+    <h3>Education</h3>
+    <p>Add one or more education entries. The builder will handle either a single or multiple records.</p>
+  </div>
+
+  <div class="repeater">
+    <div class="repeater-header">
+      <div>
+        <h4>Education Entries</h4>
+        <p>Degree and institution are usually the most important fields.</p>
+      </div>
+      <button class="ghost-button" type="button" (click)="onAdd()">Add Item</button>
+    </div>
+
+    <div class="repeater-list">
+      <article class="repeater-item" *ngFor="let item of items; let i = index; trackBy: trackByIndex">
+        <div class="repeater-item-actions">
+          <span></span>
+          <button class="ghost-button danger-button" type="button" (click)="onRemove(i)">
+            Remove
+          </button>
+        </div>
+
+        <div class="repeater-grid">
+          <label class="field">
+            <span class="field-label">Degree</span>
+            <input
+              [name]="'education-degree-' + i"
+              [(ngModel)]="item.degree"
+              (ngModelChange)="markChanged()"
+            />
+          </label>
+
+          <label class="field">
+            <span class="field-label">Institution</span>
+            <input
+              [name]="'education-institution-' + i"
+              [(ngModel)]="item.institution"
+              (ngModelChange)="markChanged()"
+            />
+          </label>
+
+          <label class="field">
+            <span class="field-label">Dates</span>
+            <input
+              [name]="'education-dates-' + i"
+              [(ngModel)]="item.dates"
+              (ngModelChange)="markChanged()"
+            />
+          </label>
+
+          <label class="field">
+            <span class="field-label">Location</span>
+            <input
+              [name]="'education-location-' + i"
+              [(ngModel)]="item.location"
+              (ngModelChange)="markChanged()"
+            />
+          </label>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
